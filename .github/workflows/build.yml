@@ -1,8 +1,9 @@
-name: Build Android APK
+name: Build GENERATOR APK
 
 on:
   push:
     branches: [ main, master ]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -14,7 +15,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: '20'
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -25,27 +26,37 @@ jobs:
       - name: Install Cordova globally
         run: npm install -g cordova
 
-      - name: Create Cordova project and disable splash
+      - name: Create Cordova project and build APK
         run: |
-          cordova create my-app com.generator.app Generator Moto
+          cordova create my-app my.gena.app Generator
           cd my-app
           cordova platform add android
           cp ../index.html www/index.html
-          
+
+          mkdir -p res/screen/android
+          node -e '
+            const fs = require("fs");
+            const png1x1Transparent = Buffer.from(
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR42mNkAAIAAAoAAv/lxKUAAAAASUVORK5CYII=",
+              "base64"
+            );
+            fs.writeFileSync("res/screen/android/transparent.png", png1x1Transparent);
+          '
+
           if [ -f "../icon.png" ]; then
-            mkdir -p platforms/android/app/src/main/res/mipmap-xxhdpi/
-            cp ../icon.png platforms/android/app/src/main/res/mipmap-xxhdpi/icon.png
-            cp ../icon.png platforms/android/app/src/main/res/drawable/icon.png
-            sed -i '/<\/widget>/i \    <icon src="../icon.png" />' config.xml
+            cp ../icon.png icon.png
+            sed -i '/<\/widget>/i \    <icon src="icon.png" />' config.xml
           fi
 
-          sed -i '/<\/widget>/i \    <preference name="SplashScreen" value="none" />' config.xml
-          sed -i '/<\/widget>/i \    <preference name="SplashMaintainScrollPosition" value="true" />' config.xml
+          sed -i '/<\/widget>/i \    <preference name="SplashScreenDelay" value="0" />' config.xml
+          sed -i '/<\/widget>/i \    <platform name="android"><preference name="AndroidWindowSplashScreenAnimatedIcon" value="res/screen/android/transparent.png" /><preference name="AndroidWindowSplashScreenBackground" value="#212730" /></platform>' config.xml
+          sed -i 's/<application /<application android:usesCleartextTraffic="true" /' platforms/android/app/src/main/AndroidManifest.xml
 
           cordova build android
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: generator-apk
+          name: Generator-apk
           path: my-app/platforms/android/app/build/outputs/apk/debug/app-debug.apk
+          
