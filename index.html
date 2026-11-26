@@ -1,125 +1,56 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="light">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>БЛiК — Учет и Мониторинг</title>
+    <title>РАСЧЁТ МОТОЧАСОВ ГЕНЕРАТОРА</title>
     <style>
         :root {
-            --bg-color: #e0e5ec;
-            --text-color: #4a5568;
-            --shadow-light: #ffffff;
-            --shadow-dark: #a3b1c6;
-            --accent-color: #3182ce;
-            --accent-hover: #2b6cb0;
-            --reset-color: #e53e3e;
-            --reset-hover: #c53030;
-            --input-bg: #e0e5ec;
-            --alert-bg: #fff5f5;
-            --alert-text: #e53e3e;
-        }
-
-        [data-theme="dark"] {
-            --bg-color: #1a202c;
-            --text-color: #e2e8f0;
-            --shadow-light: #2d3748;
-            --shadow-dark: #0f141c;
-            --accent-color: #63b3ed;
-            --accent-hover: #4299e1;
-            --reset-color: #fc8181;
-            --reset-hover: #f56565;
-            --input-bg: #1a202c;
-            --alert-bg: #2d3748;
-            --alert-text: #fc8181;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #222222;
+            --accent-color: #007bff;
+            --accent-hover: #0056b3;
+            --reset-color: #dc3545;
+            --reset-hover: #bd2130;
+            --border-color: #cccccc;
+            --result-bg: #e9ecef;
+            --wm-bg: linear-gradient(135deg, #ffffff 0%, #e6e6e6 100%);
+            --wm-text: #555555;
+            --wm-shadow: 0 4px 8px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            --wm-border: rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --font-size: 16px;
         }
 
         * {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
         }
 
         body {
+            font-family: Arial, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-color);
-            min-height: 100vh;
             display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
+            min-height: 100vh;
+            margin: 0;
             padding: 20px;
+            font-size: var(--font-size);
             text-transform: uppercase;
             position: relative;
-            overflow-x: hidden;
         }
 
-        /* ФОНОВЫЙ ВОДЯНОЙ ЗНАК БЛiК */
-        .background-watermark {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 20vw;
-            font-weight: 900;
-            color: var(--text-color);
-            opacity: 0.03;
-            user-select: none;
-            pointer-events: none;
-            z-index: 0;
-            letter-spacing: 15px;
-        }
-
-        .main-wrapper {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            max-width: 480px;
-        }
-
-        /* ГЛАВНОЕ МЕНЮ РАЗДЕЛОВ */
-        .main-nav {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-
-        .main-nav-btn {
-            flex: 1;
-            padding: 12px 10px;
-            background-color: var(--bg-color);
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 0.75rem;
-            color: var(--text-color);
-            box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
-        }
-
-        .main-nav-btn:active, .main-nav-btn.active {
-            box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
-            color: var(--accent-color);
-        }
-
-        /* ОСНОВНАЯ КАРТОЧКА */
         .container {
-            background-color: var(--bg-color);
+            background-color: var(--card-bg);
             padding: 25px;
             padding-bottom: 45px;
-            border-radius: 20px;
-            box-shadow: 10px 10px 20px var(--shadow-dark), -10px -10px 20px var(--shadow-light);
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
             width: 100%;
+            max-width: 480px;
             position: relative;
-        }
-
-        .tab-section {
-            display: none;
-        }
-
-        .tab-section.active {
-            display: block;
         }
 
         .header {
@@ -127,45 +58,43 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
         }
 
         h2 {
             margin: 0;
-            font-size: 1.15rem;
-            font-weight: 700;
+            font-size: 1.3em;
         }
 
-        /* КНОПКА ТЕМЫ КАК НА СКРИНШОТЕ */
-        .theme-toggle-btn {
-            background: var(--bg-color);
+        .settings-btn {
+            background: none;
             border: none;
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+            font-size: 24px;
             cursor: pointer;
-            font-size: 1.1rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            color: var(--text-color);
+            padding: 5px;
         }
 
-        .theme-toggle-btn:active {
-            box-shadow: inset 2px 2px 4px var(--shadow-dark), inset -2px -2px 4px var(--shadow-light);
-        }
-
-        /* УВЕДОМЛЕНИЕ О ТО */
+        /* УВЕДОМЛЕНИЕ О СРОКЕ ТО (ПЕРЕД РЕЗУЛЬТАТАМИ) */
         .alert-banner {
             margin-bottom: 15px;
             padding: 12px;
-            border-radius: 10px;
+            border-radius: var(--border-radius);
             font-weight: bold;
-            font-size: 0.85rem;
+            font-size: 0.9em;
             text-align: center;
-            background-color: var(--alert-bg);
-            color: var(--alert-text);
-            box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
             display: none;
+        }
+        .alert-warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
         }
 
         .mode-selector {
@@ -177,19 +106,20 @@
         .mode-btn {
             flex: 1;
             padding: 10px;
-            background-color: var(--bg-color);
-            border: none;
-            border-radius: 10px;
+            background-color: var(--result-bg);
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
             cursor: pointer;
             font-weight: bold;
-            font-size: 0.75rem;
+            font-size: 0.8em;
+            text-transform: uppercase;
             color: var(--text-color);
-            box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
         }
 
         .mode-btn.active {
-            box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
-            color: var(--accent-color);
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
         }
 
         .input-group {
@@ -200,21 +130,18 @@
             display: block;
             margin-bottom: 6px;
             font-weight: bold;
-            font-size: 0.75rem;
-            letter-spacing: 0.5px;
-            opacity: 0.8;
+            font-size: 0.85em;
         }
 
-        input {
+        input, select {
             width: 100%;
-            padding: 12px 15px;
-            border: none;
-            border-radius: 10px;
-            background-color: var(--input-bg);
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 1em;
+            box-sizing: border-box;
+            background-color: var(--card-bg);
             color: var(--text-color);
-            font-size: 0.95rem;
-            box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
-            outline: none;
             text-transform: uppercase;
         }
 
@@ -224,64 +151,46 @@
         }
 
         .action-btns {
-            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
         }
 
         .reset-btn {
             width: 100%;
             padding: 12px;
-            background-color: var(--bg-color);
-            color: var(--reset-color);
+            background-color: var(--reset-color);
+            color: white;
             border: none;
-            border-radius: 10px;
-            font-size: 0.9rem;
+            border-radius: var(--border-radius);
+            font-size: 1em;
             font-weight: bold;
             cursor: pointer;
-            box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+            text-transform: uppercase;
         }
 
-        .reset-btn:active {
-            box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
-        }
-
-        .calc-btn {
-            width: 100%;
-            padding: 12px;
-            background-color: var(--bg-color);
-            color: var(--accent-color);
-            border: none;
-            border-radius: 10px;
-            font-size: 0.9rem;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
-            margin-bottom: 15px;
-        }
-
-        .calc-btn:active {
-            box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+        .reset-btn:hover {
+            background-color: var(--reset-hover);
         }
 
         .result-box {
             margin-top: 20px;
             padding: 15px;
-            background-color: var(--bg-color);
-            border-radius: 12px;
-            box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+            background-color: var(--result-bg);
+            border-radius: var(--border-radius);
             display: none;
         }
 
         .result-box h3 {
             margin-top: 0;
-            font-size: 0.95rem;
-            margin-bottom: 10px;
-            color: var(--accent-color);
+            font-size: 1.1em;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
         }
 
         .result-item {
             margin: 8px 0;
-            font-size: 0.85rem;
-            line-height: 1.5;
+            font-size: 0.9em;
         }
 
         .highlight {
@@ -291,126 +200,165 @@
 
         .highlight-alert {
             font-weight: bold;
-            color: var(--reset-color);
+            color: #d9534f;
         }
 
-        /* 3D ВОДЯНОЙ ЗНАК В УГЛУ КАРТОЧКИ */
+        /* 3D ВОДЯНОЙ ЗНАК В ПРЯМОУГОЛЬНИКЕ */
         .watermark-3d {
             position: absolute;
-            bottom: 12px;
+            bottom: 10px;
             left: 15px;
-            padding: 5px 12px;
-            font-size: 0.7rem;
+            padding: 4px 10px;
+            font-size: 0.7em;
             font-weight: 900;
             letter-spacing: 1.5px;
-            background: var(--bg-color);
-            color: var(--text-color);
+            background: var(--wm-bg);
+            color: var(--wm-text);
+            border: 1px solid var(--wm-border);
             border-radius: 6px;
-            box-shadow: 3px 3px 6px var(--shadow-dark), -3px -3px 6px var(--shadow-light);
+            box-shadow: var(--wm-shadow);
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
             user-select: none;
             pointer-events: none;
+            display: inline-block;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--text-color);
         }
     </style>
 </head>
 <body>
 
-    <!-- ФОНОВЫЙ ВОДЯНОЙ ЗНАК -->
-    <div class="background-watermark">БЛiК</div>
-
-    <div class="main-wrapper">
-        <!-- МЕНЮ РАЗДЕЛОВ -->
-        <div class="main-nav">
-            <button class="main-nav-btn active" onclick="switchMainTab('tabHours', this)">МОТОЧАСЫ, Т/О</button>
-            <button class="main-nav-btn" onclick="switchMainTab('tabFuel', this)">РАСХОД ТОПЛИВА</button>
+    <div class="container">
+        <div class="header">
+            <h2>ПОДСЧЁТ МОТОЧАСОВ</h2>
+            <button class="settings-btn" onclick="openSettings()">⚙️</button>
         </div>
 
-        <div class="container">
-            
-            <!-- РАЗДЕЛ 1: МОТОЧАСЫ, Т/О -->
-            <div id="tabHours" class="tab-section active">
-                <div class="header">
-                    <h2>ПОДСЧЁТ МОТОЧАСОВ</h2>
-                    <button class="theme-toggle-btn" id="themeIcon" onclick="toggleTheme()">🌙</button>
-                </div>
+        <!-- БЛОК ПРЕДУПРЕЖДЕНИЯ ДЛЯ АНДРОИДА И ЭКРАНА -->
+        <div id="alertBanner" class="alert-banner"></div>
 
-                <div id="alertBanner" class="alert-banner"></div>
+        <div class="mode-selector">
+            <button class="mode-btn active" id="btnModeDays" onclick="setMode('days')">ПО ДНЯМ</button>
+            <button class="mode-btn" id="btnModeDate" onclick="setMode('date')">ПО ДАТЕ ТО</button>
+        </div>
 
-                <div class="mode-selector">
-                    <button class="mode-btn active" id="btnModeDays" onclick="setMode('days')">ПО ДНЯМ</button>
-                    <button class="mode-btn" id="btnModeDate" onclick="setMode('date')">ПО ДАТЕ ТО</button>
-                </div>
+        <!-- РЕЖИМ 1: ПО КОЛИЧЕСТВУ ДНЕЙ -->
+        <div id="sectionDays">
+            <div class="input-group">
+                <label for="days">КОЛИЧЕСТВО ДНЕЙ РАБОТЫ:</label>
+                <input type="number" id="days" placeholder="НАПР. 5" min="0" oninput="autoCalculate()">
+            </div>
+        </div>
 
-                <div id="sectionDays">
-                    <div class="input-group">
-                        <label for="days">КОЛИЧЕСТВО ДНЕЙ РАБОТЫ:</label>
-                        <input type="number" id="days" placeholder="НАПР. 5" min="0" oninput="autoCalculate()">
-                    </div>
-                </div>
+        <!-- РЕЖИМ 2: ПО ДАТЕ ПОСЛЕДНЕГО ТО -->
+        <div id="sectionDate" style="display: none;">
+            <div class="input-group">
+                <label for="lastDate">ДАТА ПОСЛЕДНЕГО ТО:</label>
+                <input type="date" id="lastDate" onchange="autoCalculate()">
+            </div>
+        </div>
 
-                <div id="sectionDate" style="display: none;">
-                    <div class="input-group">
-                        <label for="lastDate">ДАТА ПОСЛЕДНЕГО ТО:</label>
-                        <input type="date" id="lastDate" onchange="autoCalculate()">
-                    </div>
-                </div>
+        <div class="input-group">
+            <label>ВРЕМЯ РАБОТЫ В ДЕНЬ:</label>
+            <div class="time-inputs">
+                <input type="number" id="hours" placeholder="ЧАСОВ (0-24)" min="0" max="24" oninput="autoCalculate()">
+                <input type="number" id="minutes" placeholder="МИНУТ (0-59)" min="0" max="59" oninput="autoCalculate()">
+            </div>
+        </div>
 
-                <div class="input-group">
-                    <label>ВРЕМЯ РАБОТЫ В ДЕНЬ:</label>
-                    <div class="time-inputs">
-                        <input type="number" id="hours" placeholder="ЧАСОВ (0-24)" min="0" max="24" oninput="autoCalculate()">
-                        <input type="number" id="minutes" placeholder="МИНУТ (0-59)" min="0" max="59" oninput="autoCalculate()">
-                    </div>
-                </div>
+        <div class="input-group">
+            <label for="targetHours">КОЛ-ВО М/Ч ДО СЛЕД. ТО:</label>
+            <input type="number" id="targetHours" placeholder="50" min="1" value="50" oninput="autoCalculate()">
+        </div>
 
-                <div class="input-group">
-                    <label for="targetHours">КОЛ-ВО М/Ч ДО СЛЕД. ТО:</label>
-                    <input type="number" id="targetHours" placeholder="50" min="1" value="50" oninput="autoCalculate()">
-                </div>
+        <div class="action-btns">
+            <button class="reset-btn" onclick="clearData()">ОЧИСТИТЬ</button>
+        </div>
 
-                <div class="action-btns">
-                    <button class="reset-btn" onclick="clearData()">ОЧИСТИТЬ</button>
-                </div>
+        <div class="result-box" id="result">
+            <h3>РЕЗУЛЬТАТ:</h3>
+            <div class="result-item" id="lastServiceDisplay"></div>
+            <div class="result-item" id="daysPassed"></div>
+            <div class="result-item" id="totalTime"></div>
+            <div class="result-item" id="totalDecimal"></div>
+            <div class="result-item" id="equivalentDays"></div>
+            <div class="result-item" id="nextServiceDate"></div>
+        </div>
 
-                <div class="result-box" id="result">
-                    <h3>РЕЗУЛЬТАТ:</h3>
-                    <div class="result-item" id="lastServiceDisplay"></div>
-                    <div class="result-item" id="daysPassed"></div>
-                    <div class="result-item" id="totalTime"></div>
-                    <div class="result-item" id="totalDecimal"></div>
-                    <div class="result-item" id="equivalentDays"></div>
-                    <div class="result-item" id="nextServiceDate"></div>
-                </div>
+        <!-- 3D ВОДЯНОЙ ЗНАК В ПРЯМОУГОЛЬНИКЕ -->
+        <div class="watermark-3d">БЛiК</div>
+    </div>
+
+    <!-- ОКНО НАСТРОЕК ВНЕШНЕГО ВИДА -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>НАСТРОЙКИ ВНЕШНЕГО ВИДА</h3>
+                <button class="close-btn" onclick="closeSettings()">✖</button>
             </div>
 
-            <!-- РАЗДЕЛ 2: РАСХОД ТОПЛИВА -->
-            <div id="tabFuel" class="tab-section">
-                <div class="header">
-                    <h2>РАСХОД ТОПЛИВА</h2>
-                    <button class="theme-toggle-btn" id="themeIconFuel" onclick="toggleTheme()">🌙</button>
-                </div>
-                <div class="input-group">
-                    <label for="fuelStartDate">С ДАТЫ:</label>
-                    <input type="date" id="fuelStartDate" onchange="calcFuel()">
-                </div>
-                <div class="input-group">
-                    <label for="fuelEndDate">ПО ТЕКУЩУЮ:</label>
-                    <input type="date" id="fuelEndDate" onchange="calcFuel()">
-                </div>
-                <div class="input-group">
-                    <label for="fuelLitersDay">ЛИТРОВ В ДЕНЬ:</label>
-                    <input type="number" id="fuelLitersDay" value="7" oninput="calcFuel()">
-                </div>
-                <button class="calc-btn" onclick="calcFuel()">РАССЧИТАТЬ</button>
-                
-                <div class="result-box" id="fuelResultBox" style="display: block;">
-                    <h3>РЕЗУЛЬТАТ:</h3>
-                    <div class="result-item">ИТОГО РАСХОД: <span id="fuelTotalRes" class="highlight">-</span> Л</div>
-                    <div class="result-item">ПЕРИОД: <span id="fuelPeriodRes" class="highlight">-</span> ДН.</div>
-                </div>
+            <div class="input-group">
+                <label for="themeSelect">ТЕМА ОФОРМЛЕНИЯ:</label>
+                <select id="themeSelect" onchange="applySettings()">
+                    <option value="light">СВЕТЛАЯ</option>
+                    <option value="dark">ТЁМНАЯ</option>
+                    <option value="blue">СИНЯЯ</option>
+                </select>
             </div>
 
-            <!-- 3D ВОДЯНОЙ ЗНАК БЛИК -->
-            <div class="watermark-3d">БЛiК</div>
+            <div class="input-group">
+                <label for="fontSizeSelect">РАЗМЕР ШРИФТА:</label>
+                <select id="fontSizeSelect" onchange="applySettings()">
+                    <option value="14px">МАЛЕНЬКИЙ</option>
+                    <option value="16px" selected>СРЕДНИЙ</option>
+                    <option value="18px">БОЛЬШОЙ</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="radiusSelect">ЗАКРУГЛЕНИЕ УГЛОВ:</label>
+                <select id="radiusSelect" onchange="applySettings()">
+                    <option value="0px">ПРЯМЫЕ УГЛЫ</option>
+                    <option value="8px">ЛЕГКОЕ</option>
+                    <option value="16px" selected>СИЛЬНОЕ</option>
+                </select>
+            </div>
+
+            <button class="reset-btn" style="background-color: var(--accent-color);" onclick="closeSettings()">СОХРАНИТЬ И ЗАКРЫТЬ</button>
         </div>
     </div>
 
@@ -419,44 +367,9 @@
 
         window.onload = function() {
             loadSavedData();
+            applySettings();
             autoCalculate();
-            
-            document.getElementById('fuelEndDate').valueAsDate = new Date();
-            const fStart = new Date();
-            fStart.setDate(fStart.getDate() - 5);
-            document.getElementById('fuelStartDate').valueAsDate = fStart;
-            calcFuel();
         };
-
-        function toggleTheme() {
-            const html = document.documentElement;
-            const current = html.getAttribute('data-theme');
-            const next = current === 'light' ? 'dark' : 'light';
-            html.setAttribute('data-theme', next);
-            
-            const icon = next === 'dark' ? '☀️' : '🌙';
-            document.getElementById('themeIcon').innerText = icon;
-            document.getElementById('themeIconFuel').innerText = icon;
-            
-            localStorage.setItem('app_theme', next);
-        }
-
-        // Загрузка сохраненной темы при старте
-        const savedTheme = localStorage.getItem('app_theme');
-        if (savedTheme) {
-            document.documentElement.setAttribute('data-theme', savedTheme);
-            const icon = savedTheme === 'dark' ? '☀️' : '🌙';
-            document.getElementById('themeIcon').innerText = icon;
-            document.getElementById('themeIconFuel').innerText = icon;
-        }
-
-        function switchMainTab(tabId, btn) {
-            document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.main-nav-btn').forEach(el => el.classList.remove('active'));
-            
-            document.getElementById(tabId).classList.add('active');
-            btn.classList.add('active');
-        }
 
         function setMode(mode) {
             currentMode = mode;
@@ -535,6 +448,7 @@
             const nextServiceDateObj = new Date(startDate);
             nextServiceDateObj.setDate(nextServiceDateObj.getDate() + daysNeededForTarget);
 
+            // РАСЧЁТ ОСТАТКА ДНЕЙ ДО СЛЕДУЮЩЕГО ТО
             const todayTime = new Date();
             todayTime.setHours(0, 0, 0, 0);
             nextServiceDateObj.setHours(0, 0, 0, 0);
@@ -542,16 +456,21 @@
             const diffTimeRemaining = nextServiceDateObj - todayTime;
             const daysRemaining = Math.round(diffTimeRemaining / (1000 * 60 * 60 * 24));
 
+            // ЛОГИКА ПРЕДУПРЕЖДЕНИЙ ЗА 2 И 1 ДЕНЬ
             if (daysRemaining < 0) {
-                banner.innerHTML = `⚠️ ВНИМАНИЕ! СРОК ТО ПРОШЕЛ СВЫШЕ ${targetHours} М/Ч!`;
+                banner.className = "alert-banner alert-danger";
+                banner.innerHTML = `⚠️ ВНИМАНИЕ! СРОК ТО ПРОШЕЛ ПРОШЛО СВЫШЕ ${targetHours} М/Ч!`;
                 banner.style.display = "block";
             } else if (daysRemaining === 0) {
+                banner.className = "alert-banner alert-danger";
                 banner.innerHTML = `🚨 ВНИМАНИЕ! СЕГОДНЯ СРОК ПРОВЕДЕНИЯ ТО!`;
                 banner.style.display = "block";
             } else if (daysRemaining === 1) {
+                banner.className = "alert-banner alert-warning";
                 banner.innerHTML = `⚠️ ПРЕДУПРЕЖДЕНИЕ: ДО СЛЕДУЮЩЕГО ТО ОСТАЛСЯ 1 ДЕНЬ!`;
                 banner.style.display = "block";
             } else if (daysRemaining === 2) {
+                banner.className = "alert-banner alert-warning";
                 banner.innerHTML = `⚠️ ПРЕДУПРЕЖДЕНИЕ: ДО СЛЕДУЮЩЕГО ТО ОСТАЛОСЬ 2 ДНЯ!`;
                 banner.style.display = "block";
             } else {
@@ -585,17 +504,6 @@
             saveData();
         }
 
-        function calcFuel() {
-            const start = new Date(document.getElementById('fuelStartDate').value);
-            const end = new Date(document.getElementById('fuelEndDate').value);
-            const liters = parseFloat(document.getElementById('fuelLitersDay').value) || 0;
-            if (start && end && end >= start) {
-                const days = Math.ceil(Math.abs(end - start) / (1000 * 60 * 60 * 24)) + 1;
-                document.getElementById('fuelTotalRes').innerText = days * liters;
-                document.getElementById('fuelPeriodRes').innerText = days;
-            }
-        }
-
         function clearData() {
             document.getElementById('days').value = '';
             document.getElementById('lastDate').value = '';
@@ -605,7 +513,64 @@
             document.getElementById('result').style.display = 'none';
             document.getElementById('alertBanner').style.display = 'none';
 
-            localStorage.removeItem('generator_neumo_data');
+            localStorage.removeItem('generator_data');
+            saveData();
+        }
+
+        function openSettings() {
+            document.getElementById('settingsModal').style.display = 'flex';
+        }
+
+        function closeSettings() {
+            document.getElementById('settingsModal').style.display = 'none';
+            saveData();
+        }
+
+        function applySettings() {
+            const theme = document.getElementById('themeSelect').value;
+            const fontSize = document.getElementById('fontSizeSelect').value;
+            const radius = document.getElementById('radiusSelect').value;
+
+            document.documentElement.style.setProperty('--font-size', fontSize);
+            document.documentElement.style.setProperty('--border-radius', radius);
+
+            if (theme === 'dark') {
+                document.documentElement.style.setProperty('--bg-color', '#1e1e1e');
+                document.documentElement.style.setProperty('--card-bg', '#2d2d2d');
+                document.documentElement.style.setProperty('--text-color', '#ffffff');
+                document.documentElement.style.setProperty('--border-color', '#444444');
+                document.documentElement.style.setProperty('--result-bg', '#3a3a3a');
+                document.documentElement.style.setProperty('--accent-color', '#ff9800');
+                document.documentElement.style.setProperty('--accent-hover', '#e68a00');
+                document.documentElement.style.setProperty('--wm-bg', 'linear-gradient(135deg, #3d3d3d 0%, #1a1a1a 100%)');
+                document.documentElement.style.setProperty('--wm-text', '#ff9800');
+                document.documentElement.style.setProperty('--wm-shadow', '0 4px 8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1)');
+                document.documentElement.style.setProperty('--wm-border', 'rgba(255, 255, 255, 0.1)');
+            } else if (theme === 'blue') {
+                document.documentElement.style.setProperty('--bg-color', '#e3f2fd');
+                document.documentElement.style.setProperty('--card-bg', '#ffffff');
+                document.documentElement.style.setProperty('--text-color', '#0d47a1');
+                document.documentElement.style.setProperty('--border-color', '#90caf9');
+                document.documentElement.style.setProperty('--result-bg', '#bbdefb');
+                document.documentElement.style.setProperty('--accent-color', '#1976d2');
+                document.documentElement.style.setProperty('--accent-hover', '#1565c0');
+                document.documentElement.style.setProperty('--wm-bg', 'linear-gradient(135deg, #ffffff 0%, #bbdefb 100%)');
+                document.documentElement.style.setProperty('--wm-text', '#1565c0');
+                document.documentElement.style.setProperty('--wm-shadow', '0 4px 8px rgba(25, 118, 210, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.9)');
+                document.documentElement.style.setProperty('--wm-border', 'rgba(25, 118, 210, 0.2)');
+            } else {
+                document.documentElement.style.setProperty('--bg-color', '#f4f7f6');
+                document.documentElement.style.setProperty('--card-bg', '#ffffff');
+                document.documentElement.style.setProperty('--text-color', '#222222');
+                document.documentElement.style.setProperty('--border-color', '#cccccc');
+                document.documentElement.style.setProperty('--result-bg', '#e9ecef');
+                document.documentElement.style.setProperty('--accent-color', '#007bff');
+                document.documentElement.style.setProperty('--accent-hover', '#0056b3');
+                document.documentElement.style.setProperty('--wm-bg', 'linear-gradient(135deg, #ffffff 0%, #e6e6e6 100%)');
+                document.documentElement.style.setProperty('--wm-text', '#555555');
+                document.documentElement.style.setProperty('--wm-shadow', '0 4px 8px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.8)');
+                document.documentElement.style.setProperty('--wm-border', 'rgba(0, 0, 0, 0.1)');
+            }
         }
 
         function saveData() {
@@ -615,13 +580,16 @@
                 lastDate: document.getElementById('lastDate').value,
                 hours: document.getElementById('hours').value,
                 minutes: document.getElementById('minutes').value,
-                targetHours: document.getElementById('targetHours').value
+                targetHours: document.getElementById('targetHours').value,
+                theme: document.getElementById('themeSelect').value,
+                fontSize: document.getElementById('fontSizeSelect').value,
+                radius: document.getElementById('radiusSelect').value
             };
-            localStorage.setItem('generator_neumo_data', JSON.stringify(data));
+            localStorage.setItem('generator_data', JSON.stringify(data));
         }
 
         function loadSavedData() {
-            const savedData = localStorage.getItem('generator_neumo_data');
+            const savedData = localStorage.getItem('generator_data');
             if (savedData) {
                 const data = JSON.parse(savedData);
                 if (data.mode) setMode(data.mode);
@@ -630,6 +598,9 @@
                 if (data.hours) document.getElementById('hours').value = data.hours;
                 if (data.minutes) document.getElementById('minutes').value = data.minutes;
                 if (data.targetHours) document.getElementById('targetHours').value = data.targetHours;
+                if (data.theme) document.getElementById('themeSelect').value = data.theme;
+                if (data.fontSize) document.getElementById('fontSizeSelect').value = data.fontSize;
+                if (data.radius) document.getElementById('radiusSelect').value = data.radius;
             }
         }
     </script>
