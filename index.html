@@ -84,6 +84,11 @@
       border-color: color-mix(in srgb, var(--accent, #007aff) 55%, transparent);
     }
 
+    .neu-btn.sub-tab {
+      padding: 10px 12px;
+      font-size: clamp(11.5px, calc(var(--font-size, 18px) * 0.72), 14.5px);
+    }
+
     .neu-btn.accent-text {
       color: var(--accent, #007aff);
     }
@@ -464,6 +469,12 @@
 
       <!-- ================= РОЗДІЛ 2: ВИТРАТА ПАЛЬНОГО ================= -->
       <div id="panel-fuel" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <!-- Закладки витрати пального -->
+        <div class="tabs-grid">
+          <button type="button" class="neu-btn sub-tab active" id="subtab-btn-generator">ГЕНЕРАТОР</button>
+          <button type="button" class="neu-btn sub-tab" id="subtab-btn-webasto">ВЕБАСТА</button>
+        </div>
+
         <div class="field-group">
           <span class="field-label">ПОЧ. ДАТА:</span>
           <button type="button" class="neu-inset date-trigger" id="btn-fuel-date">
@@ -591,32 +602,76 @@
 
       const TODAY_ISO = toIsoDate(new Date());
 
-      const DEFAULT_DATA = {
+      const createDefaultFuelEntry = () => ({
+        fuelDate: TODAY_ISO,
+        fuelVolume: '',
+        fuelRate: ''
+      });
+
+      const createDefaultData = () => ({
         mainTab: 'hours',
+        fuelTab: 'generator',
         toDate: TODAY_ISO,
         workHours: '',
         workMins: '',
         toInterval: '50',
-        fuelDate: TODAY_ISO,
-        fuelVolume: '',
-        fuelRate: ''
-      };
+        fuel: {
+          generator: createDefaultFuelEntry(),
+          webasto: createDefaultFuelEntry()
+        }
+      });
 
       const LOCAL_FALLBACK_KEY = 'gen_to_standalone_v1';
-      let model = { ...DEFAULT_DATA };
+      let model = createDefaultData();
+
+      function normalizeModel(saved) {
+        const base = createDefaultData();
+        if (!saved || typeof saved !== 'object') return base;
+
+        const merged = {
+          ...base,
+          ...saved,
+          fuelTab: saved.fuelTab === 'webasto' ? 'webasto' : 'generator',
+          fuel: {
+            generator: {
+              ...createDefaultFuelEntry(),
+              ...(saved.fuel && saved.fuel.generator ? saved.fuel.generator : {})
+            },
+            webasto: {
+              ...createDefaultFuelEntry(),
+              ...(saved.fuel && saved.fuel.webasto ? saved.fuel.webasto : {})
+            }
+          }
+        };
+
+        // Міграція старих збережених даних витрати пального у закладку ГЕНЕРАТОР
+        if (!saved.fuel && (saved.fuelDate || saved.fuelVolume || saved.fuelRate)) {
+          merged.fuel.generator = {
+            fuelDate: saved.fuelDate || TODAY_ISO,
+            fuelVolume: saved.fuelVolume || '',
+            fuelRate: saved.fuelRate || ''
+          };
+        }
+
+        return merged;
+      }
+
+      function getCurrentFuel() {
+        return model.fuel[model.fuelTab] || model.fuel.generator;
+      }
 
       function loadModel() {
         try {
           if (window.BlockState) {
             const saved = window.BlockState.get('genModel', null);
             if (saved && typeof saved === 'object') {
-              model = { ...DEFAULT_DATA, ...saved };
+              model = normalizeModel(saved);
               return;
             }
           }
           const raw = localStorage.getItem(LOCAL_FALLBACK_KEY);
           if (raw) {
-            model = { ...DEFAULT_DATA, ...JSON.parse(raw) };
+            model = normalizeModel(JSON.parse(raw));
           }
         } catch (e) {}
       }
@@ -636,14 +691,18 @@
         $('panel-hours').classList.toggle('hidden', model.mainTab !== 'hours');
         $('panel-fuel').classList.toggle('hidden', model.mainTab !== 'fuel');
 
+        $('subtab-btn-generator').classList.toggle('active', model.fuelTab === 'generator');
+        $('subtab-btn-webasto').classList.toggle('active', model.fuelTab === 'webasto');
+
         $('lbl-to-date').textContent = formatUkDate(model.toDate);
         $('inp-work-hours').value = model.workHours;
         $('inp-work-mins').value = model.workMins;
         $('inp-to-interval').value = model.toInterval;
 
-        $('lbl-fuel-date').textContent = formatUkDate(model.fuelDate);
-        $('inp-fuel-volume').value = model.fuelVolume;
-        $('inp-fuel-rate').value = model.fuelRate;
+        const curFuel = getCurrentFuel();
+        $('lbl-fuel-date').textContent = formatUkDate(curFuel.fuelDate);
+        $('inp-fuel-volume').value = curFuel.fuelVolume;
+        $('inp-fuel-rate').value = curFuel.fuelRate;
       }
 
       /* ================= РОЗРАХУНОК МОТОГОДИН ТА Т/О ================= */
@@ -703,8 +762,9 @@
       /* ================= РОЗРАХУНОК ВИТРАТИ ПАЛЬНОГО ================= */
       function renderFuelResult(scrollToToday = false) {
         const tbody = $('fuel-tbody');
-        const volume = parseFloat(model.fuelVolume);
-        const rate = parseFloat(model.fuelRate);
+        const curFuel = getCurrentFuel();
+        const volume = parseFloat(curFuel.fuelVolume);
+        const rate = parseFloat(curFuel.fuelRate);
 
         if (!Number.isFinite(volume) || volume <= 0 || !Number.isFinite(rate) || rate <= 0) {
           $('sum-days').textContent = '—';
@@ -719,13 +779,13 @@
         const hasRem = rem > 0.001;
 
         $('sum-days').textContent = hasRem ? `${fullDays} ДН. (+ЗАЛ.)` : `${fullDays} ДН.`;
-        const endIso = addDaysIso(model.fuelDate, fullDays);
+        const endIso = addDaysIso(curFuel.fuelDate, fullDays);
         $('sum-end').textContent = formatUkDate(endIso);
 
         const totalRows = hasRem ? fullDays + 1 : fullDays;
         const maxRows = Math.min(totalRows, 730);
 
-        const diffFromStart = diffDaysIso(model.fuelDate, TODAY_ISO);
+        const diffFromStart = diffDaysIso(curFuel.fuelDate, TODAY_ISO);
         let todayValText = '';
         if (diffFromStart < 0) {
           todayValText = `${fmtNum(volume)} Л`;
@@ -740,7 +800,7 @@
         let todayRowEl = null;
 
         for (let i = 0; i < maxRows; i++) {
-          const rowDate = addDaysIso(model.fuelDate, i);
+          const rowDate = addDaysIso(curFuel.fuelDate, i);
           const isToday = rowDate === TODAY_ISO;
           const startVol = Math.round(cur * 100) / 100;
           const spend = Math.min(startVol, rate);
@@ -786,9 +846,23 @@
       let calViewYear = new Date().getFullYear();
       let calViewMonth = new Date().getMonth();
 
+      function getCalTargetDate() {
+        if (calTargetField === 'toDate') return model.toDate;
+        if (calTargetField === 'fuelDate') return getCurrentFuel().fuelDate;
+        return TODAY_ISO;
+      }
+
+      function setCalTargetDate(iso) {
+        if (calTargetField === 'toDate') {
+          model.toDate = iso;
+        } else if (calTargetField === 'fuelDate') {
+          getCurrentFuel().fuelDate = iso;
+        }
+      }
+
       function openCalendar(targetField) {
         calTargetField = targetField;
-        const selectedDt = parseIsoDate(model[targetField]);
+        const selectedDt = parseIsoDate(getCalTargetDate());
         calViewYear = selectedDt.getFullYear();
         calViewMonth = selectedDt.getMonth();
         renderCalendar();
@@ -809,7 +883,7 @@
         const startOffset = (firstDay.getDay() + 6) % 7;
         const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
         const prevMonthDays = new Date(calViewYear, calViewMonth, 0).getDate();
-        const selectedIso = calTargetField ? model[calTargetField] : '';
+        const selectedIso = calTargetField ? getCalTargetDate() : '';
 
         for (let i = startOffset - 1; i >= 0; i--) {
           const dayNum = prevMonthDays - i;
@@ -840,7 +914,7 @@
         btn.textContent = num;
         btn.addEventListener('click', () => {
           if (calTargetField) {
-            model[calTargetField] = iso;
+            setCalTargetDate(iso);
             saveModel();
             syncInputs();
             renderHoursResult();
@@ -862,6 +936,21 @@
         model.mainTab = 'fuel';
         saveModel();
         syncInputs();
+        renderFuelResult(false);
+      });
+
+      $('subtab-btn-generator').addEventListener('click', () => {
+        model.fuelTab = 'generator';
+        saveModel();
+        syncInputs();
+        renderFuelResult(false);
+      });
+
+      $('subtab-btn-webasto').addEventListener('click', () => {
+        model.fuelTab = 'webasto';
+        saveModel();
+        syncInputs();
+        renderFuelResult(false);
       });
 
       $('btn-to-date').addEventListener('click', () => openCalendar('toDate'));
@@ -896,13 +985,13 @@
       });
 
       $('inp-fuel-volume').addEventListener('input', (e) => {
-        model.fuelVolume = e.target.value;
+        getCurrentFuel().fuelVolume = e.target.value;
         saveModel();
         renderFuelResult(false);
       });
 
       $('inp-fuel-rate').addEventListener('input', (e) => {
-        model.fuelRate = e.target.value;
+        getCurrentFuel().fuelRate = e.target.value;
         saveModel();
         renderFuelResult(false);
       });
@@ -913,9 +1002,7 @@
       });
 
       $('btn-reset-fuel').addEventListener('click', () => {
-        model.fuelDate = TODAY_ISO;
-        model.fuelVolume = '';
-        model.fuelRate = '';
+        model.fuel[model.fuelTab] = createDefaultFuelEntry();
         saveModel();
         syncInputs();
         renderFuelResult(false);
@@ -935,7 +1022,7 @@
 
       $('cal-today-btn').addEventListener('click', () => {
         if (calTargetField) {
-          model[calTargetField] = TODAY_ISO;
+          setCalTargetDate(TODAY_ISO);
           saveModel();
           syncInputs();
           renderHoursResult();
