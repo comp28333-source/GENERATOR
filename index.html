@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -84,11 +84,6 @@
       border-color: color-mix(in srgb, var(--accent, #007aff) 55%, transparent);
     }
 
-    .neu-btn.sub-tab {
-      padding: 10px 12px;
-      font-size: clamp(11.5px, calc(var(--font-size, 18px) * 0.72), 14.5px);
-    }
-
     .neu-btn.accent-text {
       color: var(--accent, #007aff);
     }
@@ -105,6 +100,93 @@
       box-shadow:
         inset 3px 3px 7px var(--shadow-dark, rgba(0,0,0,0.55)),
         inset -2px -2px 6px var(--shadow-light, rgba(255,255,255,0.05));
+    }
+
+    /* Баннер уведомления о Т/О (3 цвета) */
+    .to-alert-banner {
+      border-radius: calc(var(--radius, 12px) * 1.1);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border: 1.5px solid transparent;
+      box-shadow:
+        calc(var(--shadow-depth, 5px) * -0.5) calc(var(--shadow-depth, 5px) * -0.5) 10px var(--shadow-light, rgba(255,255,255,0.04)),
+        calc(var(--shadow-depth, 5px) * 0.6) calc(var(--shadow-depth, 5px) * 0.6) 10px var(--shadow-dark, rgba(0,0,0,0.5));
+    }
+
+    /* 1. За 2 дня до Т/О — Голубой */
+    .to-alert-banner.alert-soon {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: #38bdf8;
+      color: #e0f2fe;
+    }
+    .to-alert-banner.alert-soon .to-alert-title {
+      color: #38bdf8;
+    }
+
+    /* 2. День Т/О — Оранжевый */
+    .to-alert-banner.alert-today {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: #f59e0b;
+      color: #fef3c7;
+    }
+    .to-alert-banner.alert-today .to-alert-title {
+      color: #f59e0b;
+    }
+
+    /* 3. Пропущенное Т/О — Красный */
+    .to-alert-banner.alert-overdue {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: #ef4444;
+      color: #fee2e2;
+    }
+    .to-alert-banner.alert-overdue .to-alert-title {
+      color: #ef4444;
+    }
+
+    .to-alert-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .to-alert-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .to-alert-body {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      opacity: 0.95;
+    }
+
+    .to-alert-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .notif-status-text {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted, #8d99ab);
+    }
+
+    .neu-btn.small-btn {
+      padding: 7px 11px;
+      font-size: 11px;
     }
 
     .tabs-grid {
@@ -179,12 +261,37 @@
       text-transform: uppercase;
     }
 
+    .fuel-volume-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .add-fuel-btn {
+      min-width: 50px;
+      padding: 0 14px;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .refuel-note {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #22c55e;
+      padding: 6px 10px;
+      border-radius: calc(var(--radius, 12px) * 0.7);
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
     .action-row {
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 10px;
     }
 
+    /* Блок результата (Моточасы) */
     .result-box {
       padding: 14px 16px;
       display: flex;
@@ -216,9 +323,11 @@
     }
 
     .result-val.ok { color: #22c55e; }
+    .result-val.soon { color: #38bdf8; }
     .result-val.warn { color: #f59e0b; }
     .result-val.danger { color: #ef4444; }
 
+    /* Карточки сводки (Топливо) */
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -249,6 +358,7 @@
       word-break: break-word;
     }
 
+    /* Таблица расхода топлива */
     .table-wrap {
       overflow-x: auto;
       overflow-y: visible;
@@ -311,10 +421,11 @@
       color: var(--text-muted, #8d99ab);
     }
 
+    /* Всплывающие окна (Календарь и Дозаправка) */
     .cal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 14, 0.6);
+      background: rgba(5, 8, 14, 0.65);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
       display: none;
@@ -329,7 +440,7 @@
     }
 
     .cal-modal {
-      width: min(100%, 340px);
+      width: min(100%, 350px);
       padding: 16px;
       gap: 12px;
     }
@@ -411,6 +522,23 @@
       gap: 8px;
     }
 
+    .refuel-preview {
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      font-weight: 600;
+      color: var(--text, #eef2f7);
+    }
+
+    .notif-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+    }
+
     .hidden { display: none !important; }
 
     @media (max-width: 480px) {
@@ -424,17 +552,26 @@
 </head>
 <body>
   <div class="gen-wrap">
+    <!-- Баннер уведомления о Т/О (виден всегда при наступлении за 2 дня / день Т/О / просрочке) -->
+    <div id="to-alert-banner" class="to-alert-banner hidden">
+      <div class="to-alert-head">
+        <div class="to-alert-title" id="to-alert-title">УВЕДОМЛЕНИЕ Т/О</div>
+        <button type="button" class="neu-btn small-btn" id="btn-push-android-now">🔔 В ШТОРКУ</button>
+      </div>
+      <div class="to-alert-body" id="to-alert-body"></div>
+    </div>
+
     <div class="neu-card">
-      <!-- Головні розділи -->
+      <!-- Главные разделы -->
       <div class="tabs-grid">
-        <button type="button" class="neu-btn active" id="tab-btn-hours">МОТОГОДИНИ, Т/О</button>
-        <button type="button" class="neu-btn" id="tab-btn-fuel">ВИТРАТА ПАЛЬНОГО</button>
+        <button type="button" class="neu-btn active" id="tab-btn-hours">МОТОЧАСЫ, Т/О</button>
+        <button type="button" class="neu-btn" id="tab-btn-fuel">РАСХОД ТОПЛИВА</button>
       </div>
 
-      <!-- ================= РОЗДІЛ 1: МОТОГОДИНИ, Т/О ================= -->
+      <!-- ================= РАЗДЕЛ 1: МОТОЧАСЫ, Т/О ================= -->
       <div id="panel-hours" style="display:flex; flex-direction:column; gap:14px;">
         <div class="field-group">
-          <span class="field-label">ДАТА ОСТАННЬОГО ТО:</span>
+          <span class="field-label">ДАТА ПОСЛЕДНЕГО ТО:</span>
           <button type="button" class="neu-inset date-trigger" id="btn-to-date">
             <span id="lbl-to-date">--.--.----</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -444,39 +581,38 @@
         </div>
 
         <div class="field-group">
-          <span class="field-label">ЧАС РОБОТИ НА ДЕНЬ:</span>
+          <span class="field-label">ВРЕМЯ РАБОТЫ В ДЕНЬ:</span>
           <div class="two-col-inputs">
             <div class="input-with-unit">
               <input type="number" id="inp-work-hours" class="neu-inset field-input" min="0" max="24" step="1" placeholder="0" />
-              <span class="unit-tag">ГОД</span>
+              <span class="unit-tag">Ч</span>
             </div>
             <div class="input-with-unit">
               <input type="number" id="inp-work-mins" class="neu-inset field-input" min="0" max="59" step="1" placeholder="0" />
-              <span class="unit-tag">ХВ</span>
+              <span class="unit-tag">МИН</span>
             </div>
           </div>
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="inp-to-interval">КІЛ-СТЬ М/Г ДО НАСТ. ТО:</label>
+          <label class="field-label" for="inp-to-interval">КОЛ-ВО М/Ч ДО СЛЕД. ТО:</label>
           <input type="number" id="inp-to-interval" class="neu-inset field-input" min="0" step="any" placeholder="50" />
         </div>
 
-        <button type="button" class="neu-btn danger-text" id="btn-clear-hours">ОЧИСТИТИ</button>
+        <div class="neu-inset notif-bar">
+          <span class="notif-status-text" id="notif-perm-status">ШТОРКА ANDROID: ПРОВЕРКА...</span>
+          <button type="button" class="neu-btn small-btn accent-text" id="btn-enable-notif">🔔 ВКЛ. УВЕДОМЛЕНИЯ</button>
+        </div>
+
+        <button type="button" class="neu-btn danger-text" id="btn-clear-hours">ОЧИСТИТЬ</button>
 
         <div class="neu-inset result-box" id="hours-result-box"></div>
       </div>
 
-      <!-- ================= РОЗДІЛ 2: ВИТРАТА ПАЛЬНОГО ================= -->
+      <!-- ================= РАЗДЕЛ 2: РАСХОД ТОПЛИВА ================= -->
       <div id="panel-fuel" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
-        <!-- Закладки витрати пального -->
-        <div class="tabs-grid">
-          <button type="button" class="neu-btn sub-tab active" id="subtab-btn-generator">ГЕНЕРАТОР</button>
-          <button type="button" class="neu-btn sub-tab" id="subtab-btn-webasto">ВЕБАСТА</button>
-        </div>
-
         <div class="field-group">
-          <span class="field-label">ПОЧ. ДАТА:</span>
+          <span class="field-label">НАЧ. ДАТА:</span>
           <button type="button" class="neu-inset date-trigger" id="btn-fuel-date">
             <span id="lbl-fuel-date">--.--.----</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -486,31 +622,35 @@
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="inp-fuel-volume">ПОТ. ОБ'ЄМ (Л):</label>
-          <input type="number" id="inp-fuel-volume" class="neu-inset field-input" min="0" step="any" placeholder="Наприклад: 69" />
+          <label class="field-label" for="inp-fuel-volume">ТЕК. ОБЪЕМ (Л):</label>
+          <div class="fuel-volume-row">
+            <input type="number" id="inp-fuel-volume" class="neu-inset field-input" min="0" step="any" placeholder="Например: 69" />
+            <button type="button" class="neu-btn accent-text add-fuel-btn" id="btn-open-refuel" title="Добавить поступившее топливо">➕</button>
+          </div>
+          <div id="refuel-note" class="refuel-note hidden"></div>
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="inp-fuel-rate">ВИТРАТА НА ДЕНЬ (Л/Д):</label>
-          <input type="number" id="inp-fuel-rate" class="neu-inset field-input" min="0" step="any" placeholder="Наприклад: 5" />
+          <label class="field-label" for="inp-fuel-rate">РАСХОД В ДЕНЬ (Л/С):</label>
+          <input type="number" id="inp-fuel-rate" class="neu-inset field-input" min="0" step="any" placeholder="Например: 5" />
         </div>
 
         <div class="action-row">
-          <button type="button" class="neu-btn accent-text" id="btn-calc-fuel">РОЗРАХУВАТИ</button>
-          <button type="button" class="neu-btn" id="btn-reset-fuel">СКИДАННЯ</button>
+          <button type="button" class="neu-btn accent-text" id="btn-calc-fuel">РАССЧИТАТЬ</button>
+          <button type="button" class="neu-btn" id="btn-reset-fuel">СБРОС</button>
         </div>
 
         <div class="summary-grid">
           <div class="neu-inset summary-card">
-            <div class="summary-lbl">НА ДНІВ</div>
+            <div class="summary-lbl">НА ДНЕЙ</div>
             <div class="summary-val" id="sum-days">—</div>
           </div>
           <div class="neu-inset summary-card">
-            <div class="summary-lbl">ЗАКІНЧЕННЯ</div>
+            <div class="summary-lbl">ОКОНЧАНИЕ</div>
             <div class="summary-val" id="sum-end">—</div>
           </div>
           <div class="neu-inset summary-card">
-            <div class="summary-lbl">НА СЬОГОДНІ</div>
+            <div class="summary-lbl">НА СЕГОДНЯ</div>
             <div class="summary-val" id="sum-today">—</div>
           </div>
         </div>
@@ -521,9 +661,9 @@
               <tr>
                 <th>№</th>
                 <th>ДАТА</th>
-                <th>ПОЧ. (Л)</th>
-                <th>ВИТР. (Л)</th>
-                <th>ЗАЛ. (Л)</th>
+                <th>НАЧ. (Л)</th>
+                <th>РАСХ. (Л)</th>
+                <th>ОСТ. (Л)</th>
               </tr>
             </thead>
             <tbody id="fuel-tbody"></tbody>
@@ -533,21 +673,50 @@
     </div>
   </div>
 
-  <!-- Спливаючий календар -->
+  <!-- Всплывающий календарь -->
   <div class="cal-overlay" id="cal-overlay">
     <div class="neu-card cal-modal">
       <div class="cal-head">
         <button type="button" class="neu-btn cal-nav-btn" id="cal-prev">◀</button>
-        <div class="cal-month-title" id="cal-month-title">ЛИСТОПАД 2026</div>
+        <div class="cal-month-title" id="cal-month-title">НОЯБРЬ 2026</div>
         <button type="button" class="neu-btn cal-nav-btn" id="cal-next">▶</button>
       </div>
       <div class="cal-weekdays">
-        <span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>НД</span>
+        <span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span>
       </div>
       <div class="cal-days" id="cal-days"></div>
       <div class="cal-footer">
-        <button type="button" class="neu-btn accent-text" id="cal-today-btn">СЬОГОДНІ</button>
-        <button type="button" class="neu-btn" id="cal-close-btn">ЗАКРИТИ</button>
+        <button type="button" class="neu-btn accent-text" id="cal-today-btn">СЕГОДНЯ</button>
+        <button type="button" class="neu-btn" id="cal-close-btn">ЗАКРЫТЬ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Всплывающее окно добавления топлива (➕) -->
+  <div class="cal-overlay" id="refuel-overlay">
+    <div class="neu-card cal-modal">
+      <div class="cal-head">
+        <div class="cal-month-title" style="text-align:left;">ПОСТУПЛЕНИЕ ТОПЛИВА (+)</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="inp-refuel-amount">ДОБАВИТЬ ТОПЛИВА (Л):</label>
+        <input type="number" id="inp-refuel-amount" class="neu-inset field-input" min="0" step="any" placeholder="Например: 20" />
+      </div>
+
+      <div class="field-group">
+        <span class="field-label" id="lbl-refuel-time-info">ВРЕМЯ ВВОДА:</span>
+        <div class="tabs-grid">
+          <button type="button" class="neu-btn small-btn" id="btn-mode-before">ДО ОБЕДА (К НАЧ.)</button>
+          <button type="button" class="neu-btn small-btn" id="btn-mode-after">ПОСЛЕ ОБЕДА (К ОСТ.)</button>
+        </div>
+      </div>
+
+      <div class="neu-inset refuel-preview" id="refuel-preview"></div>
+
+      <div class="cal-footer">
+        <button type="button" class="neu-btn accent-text" id="btn-confirm-refuel">ДОБАВИТЬ</button>
+        <button type="button" class="neu-btn" id="btn-cancel-refuel">ОТМЕНА</button>
       </div>
     </div>
   </div>
@@ -559,8 +728,8 @@
       const $ = (id) => document.getElementById(id);
 
       const MONTHS_FULL = [
-        'Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень',
-        'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'
+        'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+        'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
       ];
 
       function toIsoDate(d) {
@@ -570,13 +739,17 @@
         return `${y}-${m}-${day}`;
       }
 
+      function getTodayIso() {
+        return toIsoDate(new Date());
+      }
+
       function parseIsoDate(iso) {
         if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return new Date();
         const [y, m, d] = iso.split('-').map(Number);
         return new Date(y, m - 1, d);
       }
 
-      function formatUkDate(iso) {
+      function formatRuDate(iso) {
         if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '--.--.----';
         const [y, m, d] = iso.split('-');
         return `${d}.${m}.${y}`;
@@ -600,78 +773,36 @@
         return Number.isInteger(rounded) ? String(rounded) : String(rounded);
       }
 
-      const TODAY_ISO = toIsoDate(new Date());
+      const TODAY_ISO = getTodayIso();
 
-      const createDefaultFuelEntry = () => ({
-        fuelDate: TODAY_ISO,
-        fuelVolume: '',
-        fuelRate: ''
-      });
-
-      const createDefaultData = () => ({
+      const DEFAULT_DATA = {
         mainTab: 'hours',
-        fuelTab: 'generator',
         toDate: TODAY_ISO,
         workHours: '',
         workMins: '',
         toInterval: '50',
-        fuel: {
-          generator: createDefaultFuelEntry(),
-          webasto: createDefaultFuelEntry()
-        }
-      });
+        fuelDate: TODAY_ISO,
+        fuelVolume: '',
+        fuelRate: '',
+        lastRefuelNote: ''
+      };
 
       const LOCAL_FALLBACK_KEY = 'gen_to_standalone_v1';
-      let model = createDefaultData();
-
-      function normalizeModel(saved) {
-        const base = createDefaultData();
-        if (!saved || typeof saved !== 'object') return base;
-
-        const merged = {
-          ...base,
-          ...saved,
-          fuelTab: saved.fuelTab === 'webasto' ? 'webasto' : 'generator',
-          fuel: {
-            generator: {
-              ...createDefaultFuelEntry(),
-              ...(saved.fuel && saved.fuel.generator ? saved.fuel.generator : {})
-            },
-            webasto: {
-              ...createDefaultFuelEntry(),
-              ...(saved.fuel && saved.fuel.webasto ? saved.fuel.webasto : {})
-            }
-          }
-        };
-
-        // Міграція старих збережених даних витрати пального у закладку ГЕНЕРАТОР
-        if (!saved.fuel && (saved.fuelDate || saved.fuelVolume || saved.fuelRate)) {
-          merged.fuel.generator = {
-            fuelDate: saved.fuelDate || TODAY_ISO,
-            fuelVolume: saved.fuelVolume || '',
-            fuelRate: saved.fuelRate || ''
-          };
-        }
-
-        return merged;
-      }
-
-      function getCurrentFuel() {
-        return model.fuel[model.fuelTab] || model.fuel.generator;
-      }
+      const NOTIF_SENT_KEY = 'gen_to_notif_sent_v1';
+      let model = { ...DEFAULT_DATA };
 
       function loadModel() {
         try {
           if (window.BlockState) {
             const saved = window.BlockState.get('genModel', null);
             if (saved && typeof saved === 'object') {
-              model = normalizeModel(saved);
+              model = { ...DEFAULT_DATA, ...saved };
               return;
             }
           }
           const raw = localStorage.getItem(LOCAL_FALLBACK_KEY);
           if (raw) {
-            model = normalizeModel(JSON.parse(raw));
+            model = { ...DEFAULT_DATA, ...JSON.parse(raw) };
           }
         } catch (e) {}
       }
@@ -691,29 +822,235 @@
         $('panel-hours').classList.toggle('hidden', model.mainTab !== 'hours');
         $('panel-fuel').classList.toggle('hidden', model.mainTab !== 'fuel');
 
-        $('subtab-btn-generator').classList.toggle('active', model.fuelTab === 'generator');
-        $('subtab-btn-webasto').classList.toggle('active', model.fuelTab === 'webasto');
-
-        $('lbl-to-date').textContent = formatUkDate(model.toDate);
+        $('lbl-to-date').textContent = formatRuDate(model.toDate);
         $('inp-work-hours').value = model.workHours;
         $('inp-work-mins').value = model.workMins;
         $('inp-to-interval').value = model.toInterval;
 
-        const curFuel = getCurrentFuel();
-        $('lbl-fuel-date').textContent = formatUkDate(curFuel.fuelDate);
-        $('inp-fuel-volume').value = curFuel.fuelVolume;
-        $('inp-fuel-rate').value = curFuel.fuelRate;
+        $('lbl-fuel-date').textContent = formatRuDate(model.fuelDate);
+        $('inp-fuel-volume').value = model.fuelVolume;
+        $('inp-fuel-rate').value = model.fuelRate;
+
+        const noteEl = $('refuel-note');
+        if (model.lastRefuelNote) {
+          noteEl.textContent = model.lastRefuelNote;
+          noteEl.classList.remove('hidden');
+        } else {
+          noteEl.textContent = '';
+          noteEl.classList.add('hidden');
+        }
       }
 
-      /* ================= РОЗРАХУНОК МОТОГОДИН ТА Т/О ================= */
+      /* ================= УВЕДОМЛЕНИЯ Т/О И ШТОРКА ANDROID ================= */
+      let currentToAlert = null;
+
+      function hasAndroidBridge() {
+        return Boolean(
+          (window.Android && typeof window.Android.showNotification === 'function') ||
+          (window.AndroidBridge && typeof window.AndroidBridge.showNotification === 'function') ||
+          (window.NativeBridge && typeof window.NativeBridge.notify === 'function') ||
+          (window.ReactNativeWebView && typeof window.ReactNativeWebView.postMessage === 'function')
+        );
+      }
+
+      function updateNotifStatusUi() {
+        const statusEl = $('notif-perm-status');
+        const btnEl = $('btn-enable-notif');
+
+        if (hasAndroidBridge()) {
+          statusEl.textContent = 'ШТОРКА ANDROID: ПОДКЛЮЧЕНО';
+          btnEl.textContent = '🔔 ПРОВЕРИТЬ';
+          return;
+        }
+
+        if (!('Notification' in window)) {
+          statusEl.textContent = 'ШТОРКА ANDROID: API НЕДОСТУПНО В ЭТОМ ОКНЕ';
+          btnEl.textContent = '🔔 ПРОБОВАТЬ';
+          return;
+        }
+
+        const perm = Notification.permission;
+        if (perm === 'granted') {
+          statusEl.textContent = 'ШТОРКА ANDROID: ВКЛЮЧЕНО';
+          btnEl.textContent = '🔔 ТЕСТ ШТОРКИ';
+        } else if (perm === 'denied') {
+          statusEl.textContent = 'ШТОРКА ANDROID: ЗАБЛОКИРОВАНО В БРАУЗЕРЕ';
+          btnEl.textContent = '🔔 КАК ВКЛЮЧИТЬ';
+        } else {
+          statusEl.textContent = 'ШТОРКА ANDROID: ОЖИДАЕТ РАЗРЕШЕНИЯ';
+          btnEl.textContent = '🔔 ВКЛ. УВЕДОМЛЕНИЯ';
+        }
+      }
+
+      async function pushToAndroidShade(title, body, level, force = false) {
+        const todayIso = getTodayIso();
+        const dedupKey = `${todayIso}:${level}:${title}`;
+
+        if (!force) {
+          try {
+            if (localStorage.getItem(NOTIF_SENT_KEY) === dedupKey) return false;
+          } catch (e) {}
+        }
+
+        let delivered = false;
+        const tag = `gen-to-${level || 'info'}`;
+        const options = {
+          body,
+          tag,
+          renotify: true,
+          requireInteraction: level === 'overdue' || level === 'today',
+          vibrate: level === 'overdue' ? [250, 120, 250] : [150, 80, 150]
+        };
+
+        // 1. WebView / Native Android мосты (если блок открыт внутри приложения Android)
+        try {
+          if (window.Android && typeof window.Android.showNotification === 'function') {
+            window.Android.showNotification(title, body, level);
+            delivered = true;
+          } else if (window.AndroidBridge && typeof window.AndroidBridge.showNotification === 'function') {
+            window.AndroidBridge.showNotification(title, body, level);
+            delivered = true;
+          } else if (window.NativeBridge && typeof window.NativeBridge.notify === 'function') {
+            window.NativeBridge.notify(JSON.stringify({ title, body, level }));
+            delivered = true;
+          } else if (window.ReactNativeWebView && typeof window.ReactNativeWebView.postMessage === 'function') {
+            window.ReactNativeWebView.postMessage(JSON.stringify({
+              type: 'SHOW_NOTIFICATION',
+              title,
+              body,
+              level
+            }));
+            delivered = true;
+          }
+        } catch (e) {}
+
+        // Передача родительскому окну-оболочке, если блок встроен через iframe
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({
+              type: 'GEN_TO_NOTIFICATION',
+              title,
+              body,
+              level
+            }, '*');
+          }
+        } catch (e) {}
+
+        // 2. Service Worker Registration (основной способ для шторки Chrome / PWA на Android)
+        if (!delivered && 'Notification' in window && Notification.permission === 'granted') {
+          try {
+            if ('serviceWorker' in navigator) {
+              const reg = await navigator.serviceWorker.getRegistration();
+              if (reg && typeof reg.showNotification === 'function') {
+                await reg.showNotification(title, options);
+                delivered = true;
+              }
+            }
+          } catch (e) {}
+
+          // 3. Классический Notification API (fallback)
+          if (!delivered) {
+            try {
+              new Notification(title, options);
+              delivered = true;
+            } catch (e) {}
+          }
+        }
+
+        if (delivered) {
+          try {
+            localStorage.setItem(NOTIF_SENT_KEY, dedupKey);
+          } catch (e) {}
+        }
+        return delivered;
+      }
+
+      async function requestAndSendNotification(forceAlert = true) {
+        if ('Notification' in window && Notification.permission === 'default') {
+          try {
+            await Notification.requestPermission();
+          } catch (e) {}
+        }
+        updateNotifStatusUi();
+
+        if ('Notification' in window && Notification.permission === 'denied' && !hasAndroidBridge()) {
+          alert('Уведомления заблокированы в настройках браузера. Откройте настройки сайта в Chrome (значок замка/настроек слева от адреса) и разрешите "Уведомления".');
+          return;
+        }
+
+        if (currentToAlert) {
+          const ok = await pushToAndroidShade(currentToAlert.title, currentToAlert.body, currentToAlert.level, forceAlert);
+          if (!ok && !hasAndroidBridge()) {
+            alert('Уведомление сформировано, но браузер на текущем адресе (например file:// или без HTTPS) может ограничивать вывод в системную шторку Android.');
+          }
+        } else if (forceAlert) {
+          await pushToAndroidShade(
+            'Генератор, Т/О',
+            'Уведомления для шторки Android включены. Напоминание придёт за 2 дня до Т/О, в день Т/О и при просрочке.',
+            'soon',
+            true
+          );
+        }
+      }
+
+      function computeToAlert(daysLeft, leftHours, decimalHours, nextToIso) {
+        if (daysLeft === 2 || daysLeft === 1) {
+          return {
+            level: 'soon',
+            cssClass: 'alert-soon',
+            title: `🔵 СКОРО Т/О (${daysLeft === 2 ? 'ЗА 2 ДНЯ' : 'ЗАВТРА'})`,
+            body: `До Т/О осталось ${daysLeft} дн. (остаток ${fmtNum(Math.max(0, leftHours))} м/ч). Плановая дата: ${formatRuDate(nextToIso)}.`
+          };
+        }
+        if (daysLeft === 0) {
+          return {
+            level: 'today',
+            cssClass: 'alert-today',
+            title: '🟠 СЕГОДНЯ ДЕНЬ Т/О!',
+            body: `Наступил срок проведения Т/О (${formatRuDate(nextToIso)}). Общая наработка: ${decimalHours.toFixed(2)} м/ч.`
+          };
+        }
+        if (daysLeft < 0) {
+          const missedDays = Math.abs(daysLeft);
+          return {
+            level: 'overdue',
+            cssClass: 'alert-overdue',
+            title: `🔴 ПРОПУЩЕНО Т/О! (ПРОСРОЧКА ${missedDays} ДН.)`,
+            body: `Т/О нужно было сделать ${formatRuDate(nextToIso)}. Превышение ресурса: ${fmtNum(Math.abs(leftHours))} м/ч.`
+          };
+        }
+        return null;
+      }
+
+      function renderToAlertBanner(alertObj) {
+        const banner = $('to-alert-banner');
+        banner.classList.remove('alert-soon', 'alert-today', 'alert-overdue', 'hidden');
+
+        if (!alertObj) {
+          banner.classList.add('hidden');
+          currentToAlert = null;
+          return;
+        }
+
+        currentToAlert = alertObj;
+        banner.classList.add(alertObj.cssClass);
+        $('to-alert-title').textContent = alertObj.title;
+        $('to-alert-body').textContent = alertObj.body;
+
+        // Автовывод в шторку Android (1 раз в сутки на статус, если разрешено)
+        pushToAndroidShade(alertObj.title, alertObj.body, alertObj.level, false);
+      }
+
+      /* ================= РАСЧЁТ МОТОЧАСОВ И Т/О ================= */
       function renderHoursResult() {
+        const todayIso = getTodayIso();
         const box = $('hours-result-box');
         const h = Math.max(0, parseInt(model.workHours, 10) || 0);
         const m = Math.max(0, Math.min(59, parseInt(model.workMins, 10) || 0));
         const dailyMins = h * 60 + m;
         const intervalHours = Math.max(0, parseFloat(model.toInterval) || 0);
 
-        const daysPassed = Math.max(0, diffDaysIso(model.toDate, TODAY_ISO));
+        const daysPassed = Math.max(0, diffDaysIso(model.toDate, todayIso));
         const totalMins = daysPassed * dailyMins;
         const totalH = Math.floor(totalMins / 60);
         const totalM = totalMins % 60;
@@ -727,50 +1064,167 @@
         let nextToStr = '—';
         let remainLine = '';
         let toStatusClass = '';
+        let alertObj = null;
 
         if (intervalHours > 0) {
           const leftHours = intervalHours - decimalHours;
-          if (leftHours <= 0) {
-            toStatusClass = 'danger';
-            remainLine = `<div class="result-line">ЗАЛИШОК ДО Т/О: <span class="result-val danger">ЧАС РОБИТИ Т/О! (ПЕРЕВИЩЕННЯ ${fmtNum(Math.abs(leftHours))} ГОД)</span></div>`;
-          } else {
-            toStatusClass = leftHours <= 10 ? 'warn' : 'ok';
-            remainLine = `<div class="result-line">ЗАЛИШОК ДО Т/О: <span class="result-val ${toStatusClass}">${fmtNum(leftHours)} МОТОГОДИН</span></div>`;
-          }
+          let daysLeft = null;
+          let nextToIso = '';
 
           if (dailyMins > 0) {
             const dailyHours = dailyMins / 60;
             const daysForTo = Math.ceil(intervalHours / dailyHours);
-            nextToStr = formatUkDate(addDaysIso(model.toDate, daysForTo));
+            nextToIso = addDaysIso(model.toDate, daysForTo);
+            nextToStr = formatRuDate(nextToIso);
+            daysLeft = diffDaysIso(todayIso, nextToIso);
+            alertObj = computeToAlert(daysLeft, leftHours, decimalHours, nextToIso);
+          }
+
+          if (daysLeft !== null && daysLeft < 0) {
+            toStatusClass = 'danger';
+            remainLine = `<div class="result-line">ОСТАТОК ДО Т/О: <span class="result-val danger">ПРОПУЩЕНО Т/О! (ПРЕВЫШЕНИЕ ${fmtNum(Math.abs(leftHours))} Ч)</span></div>`;
+          } else if (daysLeft === 0 || leftHours <= 0) {
+            toStatusClass = 'warn';
+            remainLine = `<div class="result-line">ОСТАТОК ДО Т/О: <span class="result-val warn">СЕГОДНЯ ДЕНЬ Т/О!</span></div>`;
+          } else if (daysLeft !== null && daysLeft <= 2) {
+            toStatusClass = 'soon';
+            remainLine = `<div class="result-line">ОСТАТОК ДО Т/О: <span class="result-val soon">${fmtNum(leftHours)} МОТОЧАСОВ (ОСТАЛОСЬ ${daysLeft} ДН.)</span></div>`;
+          } else {
+            toStatusClass = leftHours <= 10 ? 'warn' : 'ok';
+            remainLine = `<div class="result-line">ОСТАТОК ДО Т/О: <span class="result-val ${toStatusClass}">${fmtNum(leftHours)} МОТОЧАСОВ</span></div>`;
           }
         }
 
+        renderToAlertBanner(alertObj);
+
         box.innerHTML = `
           <div class="result-title">РЕЗУЛЬТАТ:</div>
-          <div class="result-line">ДАТА ОСТАННЬОГО Т/О: <span class="result-val">${formatUkDate(model.toDate)}</span></div>
-          <div class="result-line">МИНУЛО ДНІВ: <span class="result-val">${daysPassed} ДН.</span></div>
-          <div class="result-line">ЗАГАЛЬНЕ НАПРАЦЮВАННЯ: <span class="result-val">${totalH} ГОД ${totalM} ХВ</span></div>
-          <div class="result-line">У ДЕСЯТКОВОМУ ВИГЛЯДІ: <span class="result-val">${decimalHours.toFixed(2)} МОТОГОДИН</span></div>
-          <div class="result-line">БЕЗПЕРЕРВНА РОБОТА: <span class="result-val">${contDays} ДН. ${contH} ГОД ${contM} ХВ</span></div>
+          <div class="result-line">ДАТА ПОСЛЕДНЕГО Т/О: <span class="result-val">${formatRuDate(model.toDate)}</span></div>
+          <div class="result-line">ПРОШЛО ДНЕЙ: <span class="result-val">${daysPassed} ДН.</span></div>
+          <div class="result-line">ОБЩАЯ НАРАБОТКА: <span class="result-val">${totalH} Ч ${totalM} МИН</span></div>
+          <div class="result-line">В ДЕСЯТИЧНОМ ВИДЕ: <span class="result-val">${decimalHours.toFixed(2)} МОТОЧАСОВ</span></div>
+          <div class="result-line">НЕПРЕРЫВНАЯ РАБОТА: <span class="result-val">${contDays} ДН. ${contH} Ч ${contM} МИН</span></div>
           ${remainLine}
           ${intervalHours > 0
-            ? `<div class="result-line">НАСТУПНЕ Т/О (${fmtNum(intervalHours)} ГОД): <span class="result-val ${toStatusClass}">${nextToStr}</span></div>`
+            ? `<div class="result-line">СЛЕДУЮЩЕЕ Т/О (${fmtNum(intervalHours)} Ч): <span class="result-val ${toStatusClass}">${nextToStr}</span></div>`
             : ''}
         `;
       }
 
-      /* ================= РОЗРАХУНОК ВИТРАТИ ПАЛЬНОГО ================= */
+      /* ================= РАСЧЁТ РАСХОДА ТОПЛИВА И ДОЗАПРАВКА (➕) ================= */
+      function getTodayFuelSnapshot() {
+        const todayIso = getTodayIso();
+        const volume = Math.max(0, parseFloat(model.fuelVolume) || 0);
+        const rate = Math.max(0, parseFloat(model.fuelRate) || 0);
+        const diffDays = diffDaysIso(model.fuelDate, todayIso);
+
+        if (diffDays < 0) {
+          return { todayIso, volume, rate, todayStart: volume, todayEnd: volume };
+        }
+
+        const spentBeforeToday = diffDays * rate;
+        const todayStart = Math.max(0, Math.round((volume - spentBeforeToday) * 100) / 100);
+        const todaySpend = rate > 0 ? Math.min(todayStart, rate) : 0;
+        const todayEnd = Math.max(0, Math.round((todayStart - todaySpend) * 100) / 100);
+
+        return { todayIso, volume, rate, todayStart, todayEnd };
+      }
+
+      let refuelMode = 'before'; // 'before' (до обеда -> к НАЧ.) | 'after' (после обеда -> к ОСТ.)
+
+      function openRefuelModal() {
+        const now = new Date();
+        const hour = now.getHours();
+        const mins = String(now.getMinutes()).padStart(2, '0');
+        // Автоопределение: до 13:00 — до обеда, с 13:00 — после обеда
+        refuelMode = hour < 13 ? 'before' : 'after';
+
+        $('lbl-refuel-time-info').textContent = `ТЕКУЩЕЕ ВРЕМЯ (${String(hour).padStart(2, '0')}:${mins}) — ${refuelMode === 'before' ? 'ДО ОБЕДА' : 'ПОСЛЕ ОБЕДА'}:`;
+        $('inp-refuel-amount').value = '';
+        updateRefuelModalUi();
+        $('refuel-overlay').classList.add('open');
+        setTimeout(() => $('inp-refuel-amount').focus(), 50);
+      }
+
+      function closeRefuelModal() {
+        $('refuel-overlay').classList.remove('open');
+      }
+
+      function updateRefuelModalUi() {
+        $('btn-mode-before').classList.toggle('active', refuelMode === 'before');
+        $('btn-mode-after').classList.toggle('active', refuelMode === 'after');
+
+        const snap = getTodayFuelSnapshot();
+        const added = Math.max(0, parseFloat($('inp-refuel-amount').value) || 0);
+        const previewEl = $('refuel-preview');
+
+        let newStart = snap.todayStart;
+        let newEnd = snap.todayEnd;
+
+        if (refuelMode === 'before') {
+          newStart = Math.round((snap.todayStart + added) * 100) / 100;
+          const spend = snap.rate > 0 ? Math.min(newStart, snap.rate) : 0;
+          newEnd = Math.max(0, Math.round((newStart - spend) * 100) / 100);
+        } else {
+          // После обеда: прибавляем к ОСТ.(Л) текущего дня, а в ТЕК.(Л)/НАЧ.(Л) ставим на расход больше
+          newEnd = Math.round((snap.todayEnd + added) * 100) / 100;
+          newStart = Math.round((newEnd + snap.rate) * 100) / 100;
+        }
+
+        previewEl.innerHTML = `
+          <div>СЕГОДНЯ (${formatRuDate(snap.todayIso)}): БЫЛО НАЧ. <b>${fmtNum(snap.todayStart)} л</b> / ОСТ. <b>${fmtNum(snap.todayEnd)} л</b></div>
+          <div>ПОСЛЕ +<b>${fmtNum(added)} л</b> (${refuelMode === 'before' ? 'ДО ОБЕДА' : 'ПОСЛЕ ОБЕДА'}):</div>
+          <div style="color:#22c55e;">
+            НОВЫЙ ТЕК. ОБЪЕМ (НАЧ. СЕГОДНЯ): <b>${fmtNum(newStart)} л</b> → ОСТ. СЕГОДНЯ: <b>${fmtNum(newEnd)} л</b>
+          </div>
+          ${refuelMode === 'after' && snap.rate > 0
+            ? `<div style="opacity:0.8; font-size:11px;">Учтена разница на суточный расход (+${fmtNum(snap.rate)} л в ТЕК. ОБЪЕМ), чтобы ОСТ. на конец дня остался ${fmtNum(newEnd)} л.</div>`
+            : ''}
+        `;
+      }
+
+      function applyRefuel() {
+        const added = parseFloat($('inp-refuel-amount').value);
+        if (!Number.isFinite(added) || added <= 0) {
+          closeRefuelModal();
+          return;
+        }
+
+        const snap = getTodayFuelSnapshot();
+        let newVolume = 0;
+        let targetEnd = 0;
+
+        if (refuelMode === 'before') {
+          newVolume = Math.round((snap.todayStart + added) * 100) / 100;
+          const spend = snap.rate > 0 ? Math.min(newVolume, snap.rate) : 0;
+          targetEnd = Math.max(0, Math.round((newVolume - spend) * 100) / 100);
+          model.lastRefuelNote = `+${fmtNum(added)} л (до обеда к НАЧ. ${fmtNum(snap.todayStart)} л) → ТЕК. ${fmtNum(newVolume)} л, ОСТ. ${fmtNum(targetEnd)} л`;
+        } else {
+          targetEnd = Math.round((snap.todayEnd + added) * 100) / 100;
+          newVolume = Math.round((targetEnd + snap.rate) * 100) / 100;
+          model.lastRefuelNote = `+${fmtNum(added)} л (после обеда к ОСТ. ${fmtNum(snap.todayEnd)} л) → ОСТ. ${fmtNum(targetEnd)} л, ТЕК. ${fmtNum(newVolume)} л (+расход ${fmtNum(snap.rate)} л)`;
+        }
+
+        // Полный перерасчет с момента текущего дня
+        model.fuelDate = snap.todayIso;
+        model.fuelVolume = fmtNum(newVolume);
+        saveModel();
+        syncInputs();
+        closeRefuelModal();
+        renderFuelResult(true);
+      }
+
       function renderFuelResult(scrollToToday = false) {
+        const todayIso = getTodayIso();
         const tbody = $('fuel-tbody');
-        const curFuel = getCurrentFuel();
-        const volume = parseFloat(curFuel.fuelVolume);
-        const rate = parseFloat(curFuel.fuelRate);
+        const volume = parseFloat(model.fuelVolume);
+        const rate = parseFloat(model.fuelRate);
 
         if (!Number.isFinite(volume) || volume <= 0 || !Number.isFinite(rate) || rate <= 0) {
           $('sum-days').textContent = '—';
           $('sum-end').textContent = '—';
           $('sum-today').textContent = '—';
-          tbody.innerHTML = '<tr><td colspan="5" class="empty-table">Введіть об\'єм пального та добову витрату для розрахунку</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="5" class="empty-table">Введите объём топлива и суточный расход для расчёта</td></tr>';
           return;
         }
 
@@ -778,14 +1232,14 @@
         const rem = Math.round((volume - fullDays * rate) * 100) / 100;
         const hasRem = rem > 0.001;
 
-        $('sum-days').textContent = hasRem ? `${fullDays} ДН. (+ЗАЛ.)` : `${fullDays} ДН.`;
-        const endIso = addDaysIso(curFuel.fuelDate, fullDays);
-        $('sum-end').textContent = formatUkDate(endIso);
+        $('sum-days').textContent = hasRem ? `${fullDays} ДН. (+ОСТ.)` : `${fullDays} ДН.`;
+        const endIso = addDaysIso(model.fuelDate, fullDays);
+        $('sum-end').textContent = formatRuDate(endIso);
 
         const totalRows = hasRem ? fullDays + 1 : fullDays;
         const maxRows = Math.min(totalRows, 730);
 
-        const diffFromStart = diffDaysIso(curFuel.fuelDate, TODAY_ISO);
+        const diffFromStart = diffDaysIso(model.fuelDate, todayIso);
         let todayValText = '';
         if (diffFromStart < 0) {
           todayValText = `${fmtNum(volume)} Л`;
@@ -800,8 +1254,8 @@
         let todayRowEl = null;
 
         for (let i = 0; i < maxRows; i++) {
-          const rowDate = addDaysIso(curFuel.fuelDate, i);
-          const isToday = rowDate === TODAY_ISO;
+          const rowDate = addDaysIso(model.fuelDate, i);
+          const isToday = rowDate === todayIso;
           const startVol = Math.round(cur * 100) / 100;
           const spend = Math.min(startVol, rate);
           const endVol = Math.max(0, Math.round((startVol - spend) * 100) / 100);
@@ -819,7 +1273,7 @@
 
           tr.innerHTML = `
             <td>${i + 1}</td>
-            <td>${formatUkDate(rowDate)}${isToday ? ' 📍' : ''}</td>
+            <td>${formatRuDate(rowDate)}${isToday ? ' 📍' : ''}</td>
             <td>${fmtNum(startVol)}</td>
             <td>${fmtNum(spend)}</td>
             <td class="${remClass}">${fmtNum(endVol)}</td>
@@ -829,7 +1283,7 @@
 
         if (totalRows > maxRows) {
           const infoTr = document.createElement('tr');
-          infoTr.innerHTML = `<td colspan="5" class="empty-table">Показано перші ${maxRows} днів із ${totalRows}</td>`;
+          infoTr.innerHTML = `<td colspan="5" class="empty-table">Показаны первые ${maxRows} дней из ${totalRows}</td>`;
           frag.appendChild(infoTr);
         }
 
@@ -841,28 +1295,14 @@
         }
       }
 
-      /* ================= СПЛИВАЮЧИЙ КАЛЕНДАР ================= */
+      /* ================= ВСПЛЫВАЮЩИЙ КАЛЕНДАРЬ ================= */
       let calTargetField = null;
       let calViewYear = new Date().getFullYear();
       let calViewMonth = new Date().getMonth();
 
-      function getCalTargetDate() {
-        if (calTargetField === 'toDate') return model.toDate;
-        if (calTargetField === 'fuelDate') return getCurrentFuel().fuelDate;
-        return TODAY_ISO;
-      }
-
-      function setCalTargetDate(iso) {
-        if (calTargetField === 'toDate') {
-          model.toDate = iso;
-        } else if (calTargetField === 'fuelDate') {
-          getCurrentFuel().fuelDate = iso;
-        }
-      }
-
       function openCalendar(targetField) {
         calTargetField = targetField;
-        const selectedDt = parseIsoDate(getCalTargetDate());
+        const selectedDt = parseIsoDate(model[targetField]);
         calViewYear = selectedDt.getFullYear();
         calViewMonth = selectedDt.getMonth();
         renderCalendar();
@@ -879,42 +1319,44 @@
         const grid = $('cal-days');
         grid.innerHTML = '';
 
+        const todayIso = getTodayIso();
         const firstDay = new Date(calViewYear, calViewMonth, 1);
         const startOffset = (firstDay.getDay() + 6) % 7;
         const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
         const prevMonthDays = new Date(calViewYear, calViewMonth, 0).getDate();
-        const selectedIso = calTargetField ? getCalTargetDate() : '';
+        const selectedIso = calTargetField ? model[calTargetField] : '';
 
         for (let i = startOffset - 1; i >= 0; i--) {
           const dayNum = prevMonthDays - i;
           const iso = toIsoDate(new Date(calViewYear, calViewMonth - 1, dayNum));
-          grid.appendChild(createDayBtn(dayNum, iso, true, selectedIso));
+          grid.appendChild(createDayBtn(dayNum, iso, true, selectedIso, todayIso));
         }
 
         for (let d = 1; d <= daysInMonth; d++) {
           const iso = toIsoDate(new Date(calViewYear, calViewMonth, d));
-          grid.appendChild(createDayBtn(d, iso, false, selectedIso));
+          grid.appendChild(createDayBtn(d, iso, false, selectedIso, todayIso));
         }
 
         const totalCells = startOffset + daysInMonth;
         const trailing = (7 - (totalCells % 7)) % 7;
         for (let d = 1; d <= trailing; d++) {
           const iso = toIsoDate(new Date(calViewYear, calViewMonth + 1, d));
-          grid.appendChild(createDayBtn(d, iso, true, selectedIso));
+          grid.appendChild(createDayBtn(d, iso, true, selectedIso, todayIso));
         }
       }
 
-      function createDayBtn(num, iso, isMuted, selectedIso) {
+      function createDayBtn(num, iso, isMuted, selectedIso, todayIso) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'cal-day';
         if (isMuted) btn.classList.add('muted');
-        if (iso === TODAY_ISO) btn.classList.add('today');
+        if (iso === todayIso) btn.classList.add('today');
         if (iso === selectedIso) btn.classList.add('selected');
         btn.textContent = num;
         btn.addEventListener('click', () => {
           if (calTargetField) {
-            setCalTargetDate(iso);
+            model[calTargetField] = iso;
+            if (calTargetField === 'fuelDate') model.lastRefuelNote = '';
             saveModel();
             syncInputs();
             renderHoursResult();
@@ -925,7 +1367,7 @@
         return btn;
       }
 
-      /* ================= ПОДІЇ ================= */
+      /* ================= СОБЫТИЯ ================= */
       $('tab-btn-hours').addEventListener('click', () => {
         model.mainTab = 'hours';
         saveModel();
@@ -936,21 +1378,6 @@
         model.mainTab = 'fuel';
         saveModel();
         syncInputs();
-        renderFuelResult(false);
-      });
-
-      $('subtab-btn-generator').addEventListener('click', () => {
-        model.fuelTab = 'generator';
-        saveModel();
-        syncInputs();
-        renderFuelResult(false);
-      });
-
-      $('subtab-btn-webasto').addEventListener('click', () => {
-        model.fuelTab = 'webasto';
-        saveModel();
-        syncInputs();
-        renderFuelResult(false);
       });
 
       $('btn-to-date').addEventListener('click', () => openCalendar('toDate'));
@@ -975,7 +1402,7 @@
       });
 
       $('btn-clear-hours').addEventListener('click', () => {
-        model.toDate = TODAY_ISO;
+        model.toDate = getTodayIso();
         model.workHours = '';
         model.workMins = '';
         model.toInterval = '50';
@@ -984,14 +1411,19 @@
         renderHoursResult();
       });
 
+      $('btn-enable-notif').addEventListener('click', () => requestAndSendNotification(true));
+      $('btn-push-android-now').addEventListener('click', () => requestAndSendNotification(true));
+
       $('inp-fuel-volume').addEventListener('input', (e) => {
-        getCurrentFuel().fuelVolume = e.target.value;
+        model.fuelVolume = e.target.value;
+        model.lastRefuelNote = '';
         saveModel();
+        syncInputs();
         renderFuelResult(false);
       });
 
       $('inp-fuel-rate').addEventListener('input', (e) => {
-        getCurrentFuel().fuelRate = e.target.value;
+        model.fuelRate = e.target.value;
         saveModel();
         renderFuelResult(false);
       });
@@ -1002,12 +1434,33 @@
       });
 
       $('btn-reset-fuel').addEventListener('click', () => {
-        model.fuel[model.fuelTab] = createDefaultFuelEntry();
+        model.fuelDate = getTodayIso();
+        model.fuelVolume = '';
+        model.fuelRate = '';
+        model.lastRefuelNote = '';
         saveModel();
         syncInputs();
         renderFuelResult(false);
       });
 
+      // События модального окна дозаправки (➕)
+      $('btn-open-refuel').addEventListener('click', openRefuelModal);
+      $('btn-cancel-refuel').addEventListener('click', closeRefuelModal);
+      $('btn-confirm-refuel').addEventListener('click', applyRefuel);
+      $('inp-refuel-amount').addEventListener('input', updateRefuelModalUi);
+      $('btn-mode-before').addEventListener('click', () => {
+        refuelMode = 'before';
+        updateRefuelModalUi();
+      });
+      $('btn-mode-after').addEventListener('click', () => {
+        refuelMode = 'after';
+        updateRefuelModalUi();
+      });
+      $('refuel-overlay').addEventListener('click', (e) => {
+        if (e.target === $('refuel-overlay')) closeRefuelModal();
+      });
+
+      // События календаря
       $('cal-prev').addEventListener('click', () => {
         calViewMonth--;
         if (calViewMonth < 0) { calViewMonth = 11; calViewYear--; }
@@ -1022,7 +1475,8 @@
 
       $('cal-today-btn').addEventListener('click', () => {
         if (calTargetField) {
-          setCalTargetDate(TODAY_ISO);
+          model[calTargetField] = getTodayIso();
+          if (calTargetField === 'fuelDate') model.lastRefuelNote = '';
           saveModel();
           syncInputs();
           renderHoursResult();
@@ -1038,6 +1492,7 @@
 
       loadModel();
       syncInputs();
+      updateNotifStatusUi();
       renderHoursResult();
       renderFuelResult(false);
     })();
