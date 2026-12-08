@@ -556,7 +556,6 @@
     <div id="to-alert-banner" class="to-alert-banner hidden">
       <div class="to-alert-head">
         <div class="to-alert-title" id="to-alert-title">УВЕДОМЛЕНИЕ Т/О</div>
-        <button type="button" class="neu-btn small-btn" id="btn-push-android-now">🔔 В ШТОРКУ</button>
       </div>
       <div class="to-alert-body" id="to-alert-body"></div>
     </div>
@@ -1412,7 +1411,6 @@
       });
 
       $('btn-enable-notif').addEventListener('click', () => requestAndSendNotification(true));
-      $('btn-push-android-now').addEventListener('click', () => requestAndSendNotification(true));
 
       $('inp-fuel-volume').addEventListener('input', (e) => {
         model.fuelVolume = e.target.value;
